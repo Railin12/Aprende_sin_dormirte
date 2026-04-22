@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+  <title>Apoya · aprendiendosindormirte10</title>
+  <style>
+    /* ----- RESET & VARIABLES ----- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+    }
+
+    :root {
+      --bg-page: #f5f7fb;
+      --surface: #ffffff;
+      --text-primary: #1e1e2f;
+      --text-secondary: #5b5b6e;
+      --accent: #ff0050;
+      --accent-soft: #ff2e6a;
+      --border-light: #e9e9f0;
+      --shadow-sm: 0 8px 20px rgba(0, 0, 0, 0.04);
+      --menu-bg: #ffffff;
+      --overlay: rgba(0, 0, 0, 0.3);
+      --card-radius: 28px;
+      --transition: all 0.25s cubic-bezier(0.2, 0.9, 0.4, 1);
+    }
+
+    body.dark {
+      --bg-page: #0f0f17;
+      --surface: #1c1c26;
+      --text-primary: #f0f0f8;
+      --text-secondary: #b0b0c8;
+      --border-light: #2c2c3a;
+      --shadow-sm: 0 8px 20px rgba(0, 0, 0, 0.5);
+      --menu-bg: #1e1e2a;
+      --overlay: rgba(0, 0, 0, 0.6);
+    }
+
+    body {
+      background: var(--bg-page);
+      color: var(--text-primary);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.3s, color 0.2s;
+      padding: 12px;
+    }
+
+    /* ----- APP CONTAINER (mobile first) ----- */
+    .app {
+      max-width: 480px;
+      width: 100%;
+      margin: 0 auto;
+      position: relative;
+      background: var(--surface);
+      border-radius: 40px;
+      box-shadow: var(--shadow-sm);
+      padding: 20px 20px 30px;
+      transition: var(--transition);
+      backdrop-filter: blur(2px);
+      border: 1px solid var(--border-light);
+    }
+
+    .app-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 24px;
+    }
+
+    .menu-btn {
+      background: var(--surface);
+      border: 1px solid var(--border-light);
+      width: 48px;
+      height: 48px;
+      border-radius: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      color: var(--text-primary);
+      transition: var(--transition);
+      backdrop-filter: blur(4px);
+    }
+
+    .menu-btn:hover {
+      background: var(--accent);
+      color: white;
+      border-color: transparent;
+      transform: scale(0.96);
+    }
+
+    .avatar-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+    }
+
+    .profile-avatar {
+      width: 64px;
+      height: 64px;
+      border-radius: 32px;
+      object-fit: cover;
+      border: 3px solid var(--accent);
+      box-shadow: var(--shadow-sm);
+      background: #d9d9e6;
+      transition: var(--transition);
+    }
+
+    body.dark .profile-avatar {
+      border-color: #ff4d7a;
+    }
+
+    .hero {
+      text-align: left;
+      margin: 16px 0 24px;
+    }
+
+    .greeting {
+      font-size: 1.9rem;
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+    }
+
+    .greeting span {
+      color: var(--accent);
+      background: linear-gradient(145deg, var(--accent), #ff6a88);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .promo-reasons {
+      background: var(--bg-page);
+      padding: 18px 18px;
+      border-radius: 24px;
+      margin: 20px 0 24px;
+      border: 1px solid var(--border-light);
+      font-size: 1.1rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      box-shadow: inset 0 1px 3px rgba(0,0,0,0.02);
+      transition: var(--transition);
+    }
+
+    .tiktok-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      background: #000000;
+      color: white;
+      padding: 18px 24px;
+      border-radius: 60px;
+      font-weight: 700;
+      font-size: 1.4rem;
+      text-decoration: none;
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2), 0 0 0 2px #fe2c55;
+      transition: var(--transition);
+      border: none;
+      cursor: pointer;
+      margin-top: 8px;
+      letter-spacing: -0.3px;
+    }
+
+    .tiktok-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 18px 28px rgba(254, 44, 85, 0.3), 0 0 0 3px #fe2c55;
+      background: #161616;
+    }
+
+    /* ----- SIDEBAR (menú izquierdo) ----- */
+    .sidebar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 300px;
+      max-width: 80vw;
+      height: 100vh;
+      background: var(--menu-bg);
+      box-shadow: 8px 0 30px rgba(0, 0, 0, 0.15);
+      z-index: 1000;
+      transform: translateX(-100%);
+      transition: transform 0.3s ease;
+      display: flex;
+      flex-direction: column;
+      padding: 24px 18px;
+      overflow-y: auto;
+      border-right: 1px solid var(--border-light);
+    }
+
+    .sidebar.open {
+      transform: translateX(0);
+    }
+
+    .sidebar-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 28px;
+    }
+
+    .sidebar-header h3 {
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .close-sidebar {
+      background: none;
+      border: none;
+      font-size: 28px;
+      cursor: pointer;
+      color: var(--text-primary);
+      width: 40px;
+      height: 40px;
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--bg-page);
+    }
+
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: var(--overlay);
+      z-index: 999;
+      opacity: 0;
+      visibility: hidden;
+      transition: 0.2s;
+    }
+
+    .overlay.show {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .menu-section {
+      margin-bottom: 30px;
+      border-bottom: 1px dashed var(--border-light);
+      padding-bottom: 20px;
+    }
+
+    .menu-title {
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      margin-bottom: 16px;
+    }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .toggle-switch {
+      width: 52px;
+      height: 28px;
+      background: #ccc;
+      border-radius: 40px;
+      display: inline-block;
+      position: relative;
+      cursor: pointer;
+      background: var(--border-light);
+      transition: 0.2s;
+    }
+
+    .toggle-switch::after {
+      content: "";
+      width: 24px;
+      height: 24px;
+      background: white;
+      border-radius: 50%;
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      transition: 0.2s;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+    }
+
+    body.dark .toggle-switch {
+      background: var(--accent);
+    }
+
+    body.dark .toggle-switch::after {
+      left: 26px;
+    }
+
+    .protected-area {
+      background: var(--bg-page);
+      border-radius: 20px;
+      padding: 16px 14px;
+      margin-top: 8px;
+    }
+
+    .password-input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 30px;
+      border: 1.5px solid var(--border-light);
+      background: var(--surface);
+      color: var(--text-primary);
+      font-size: 1rem;
+      margin: 12px 0 8px;
+    }
+
+    .unlock-btn {
+      background: var(--accent);
+      color: white;
+      border: none;
+      padding: 12px 18px;
+      border-radius: 40px;
+      font-weight: bold;
+      width: 100%;
+      cursor: pointer;
+      transition: 0.15s;
+      font-size: 1rem;
+    }
+
+    .unlock-btn:hover {
+      background: #e00045;
+    }
+
+    .error-msg {
+      color: #ff4d6d;
+      font-size: 0.85rem;
+      margin-top: 6px;
+    }
+
+    .edit-panel {
+      margin-top: 16px;
+    }
+
+    .edit-field {
+      margin-bottom: 18px;
+    }
+
+    .edit-field label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.9rem;
+      margin-bottom: 6px;
+      color: var(--text-secondary);
+    }
+
+    .edit-field input, .edit-field textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 20px;
+      border: 1.5px solid var(--border-light);
+      background: var(--surface);
+      color: var(--text-primary);
+      font-size: 1rem;
+    }
+
+    .edit-field textarea {
+      min-height: 80px;
+      resize: vertical;
+    }
+
+    .file-upload {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .lock-btn {
+      background: transparent;
+      border: 1.5px solid var(--border-light);
+      color: var(--text-primary);
+      padding: 10px 16px;
+      border-radius: 30px;
+      margin-top: 10px;
+      cursor: pointer;
+      font-weight: 500;
+    }
+
+    .note {
+      font-size: 0.8rem;
+      opacity: 0.7;
+    }
+
+    button {
+      user-select: none;
+    }
+
+    .icon-emoji {
+      font-size: 1.3rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="app-header">
+      <button class="menu-btn" id="menuToggle" aria-label="Abrir menú">⚙️</button>
+      <div class="avatar-wrapper">
+        <img id="profileAvatar" class="profile-avatar" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='45' fill='%23ff0050'/%3E%3Ctext x='50' y='72' font-size='52' text-anchor='middle' fill='white' font-family='Arial'%3EA%3C/text%3E%3C/svg%3E" alt="Avatar">
+      </div>
+    </div>
+
+    <div class="hero">
+      <h1 class="greeting">
+        Apoya a <span id="accountNameDisplay">aprendiendosindormirte10</span>
+      </h1>
+      <div style="font-size: 1.2rem; margin-bottom: 6px; color: var(--text-secondary);">en sus redes sociales</div>
+    </div>
+
+    <div class="promo-reasons" id="promoTextDisplay">
+      🎓 Contenido que no te dejará dormir · Tips diarios · Directos épicos · Comunidad top
+    </div>
+
+    <a href="https://vt.tiktok.com/ZS9dMUk8B/" target="_blank" rel="noopener noreferrer" class="tiktok-btn" id="tiktokButton">
+      <span class="icon-emoji">🎵</span> 
+      <span>Seguir en TikTok</span>
+      <span style="font-size:1.8rem; line-height:1;">🎶</span>
+    </a>
+    <p style="text-align:center; margin-top: 16px; opacity:0.8;">@<span id="usernameFooter">aprendiendosindormirte10</span></p>
+  </div>
+
+  <!-- OVERLAY Y SIDEBAR -->
+  <div class="overlay" id="overlay"></div>
+  <div class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <h3>⚡ Ajustes</h3>
+      <button class="close-sidebar" id="closeSidebar">✕</button>
+    </div>
+
+    <div class="menu-section">
+      <div class="menu-title">🌗 Apariencia</div>
+      <div class="toggle-row">
+        <span style="font-weight:500;">Modo oscuro</span>
+        <div class="toggle-switch" id="darkModeToggle"></div>
+      </div>
+    </div>
+
+    <div class="menu-section">
+      <div class="menu-title">🔐 Configuración sensible</div>
+      <div class="protected-area" id="protectedArea">
+        <div id="passwordBlock">
+          <label style="font-weight:500;">Contraseña</label>
+          <input type="password" id="passwordInput" class="password-input" placeholder="••••••••" inputmode="numeric">
+          <button class="unlock-btn" id="unlockBtn">Desbloquear</button>
+          <div id="passwordError" class="error-msg"></div>
+        </div>
+
+        <div id="editPanel" class="edit-panel" style="display: none;">
+          <div class="edit-field">
+            <label>📱 Nombre de cuenta</label>
+            <input type="text" id="editAccountName" placeholder="@usuario" value="aprendiendosindormirte10">
+          </div>
+          <div class="edit-field">
+            <label>🔗 Link de TikTok</label>
+            <input type="url" id="editTikTokLink" value="https://vt.tiktok.com/ZS9dMUk8B/">
+          </div>
+          <div class="edit-field">
+            <label>💬 Razones / Texto promocional</label>
+            <textarea id="editPromoText">🎓 Contenido que no te dejará dormir · Tips diarios · Directos épicos · Comunidad top</textarea>
+          </div>
+          <div class="edit-field">
+            <label>🖼️ Imagen de perfil</label>
+            <div class="file-upload">
+              <input type="file" id="avatarUpload" accept="image/*" style="padding:6px; width:100%;">
+            </div>
+          </div>
+          <button class="lock-btn" id="lockSettingsBtn">🔒 Bloquear ajustes</button>
+          <p class="note" style="margin-top:12px;">Los cambios se aplican al instante y se guardan automáticamente.</p>
+        </div>
+      </div>
+    </div>
+    <div style="flex:1;"></div>
+    <div style="font-size:0.8rem; opacity:0.5; text-align:center;">v1 · aprendiendosindormirte10</div>
+  </div>
+
+  <script>
+    (function() {
+      "use strict";
+
+      // ----- ELEMENTOS DOM -----
+      const body = document.body;
+      const menuToggle = document.getElementById('menuToggle');
+      const sidebar = document.getElementById('sidebar');
+      const overlay = document.getElementById('overlay');
+      const closeSidebar = document.getElementById('closeSidebar');
+      const darkToggle = document.getElementById('darkModeToggle');
+
+      const accountNameSpan = document.getElementById('accountNameDisplay');
+      const usernameFooter = document.getElementById('usernameFooter');
+      const promoTextDiv = document.getElementById('promoTextDisplay');
+      const tiktokButton = document.getElementById('tiktokButton');
+      const profileAvatar = document.getElementById('profileAvatar');
+
+      const passwordBlock = document.getElementById('passwordBlock');
+      const editPanel = document.getElementById('editPanel');
+      const passwordInput = document.getElementById('passwordInput');
+      const unlockBtn = document.getElementById('unlockBtn');
+      const passwordError = document.getElementById('passwordError');
+      const lockSettingsBtn = document.getElementById('lockSettingsBtn');
+
+      const editAccountName = document.getElementById('editAccountName');
+      const editTikTokLink = document.getElementById('editTikTokLink');
+      const editPromoText = document.getElementById('editPromoText');
+      const avatarUpload = document.getElementById('avatarUpload');
+
+      const SECRET_PASSWORD = '0805010203050604';
+      let isUnlocked = false;
+
+      // ----- PERSISTENCIA (localStorage) -----
+      const STORAGE_KEY = 'tiktok_promo_config';
+
+      function saveAllSettings() {
+        const config = {
+          darkMode: body.classList.contains('dark'),
+          accountName: accountNameSpan.textContent,
+          promoText: promoTextDiv.textContent,
+          tiktokLink: tiktokButton.href,
+          avatarSrc: profileAvatar.src
+        };
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(config));
+      }
+
+      function loadAllSettings() {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (!saved) return;
+        try {
+          const cfg = JSON.parse(saved);
+          
+          // Modo oscuro
+          if (cfg.darkMode) body.classList.add('dark');
+          else body.classList.remove('dark');
+          
+          // Nombre
+          if (cfg.accountName) {
+            accountNameSpan.textContent = cfg.accountName;
+            usernameFooter.textContent = cfg.accountName;
+            editAccountName.value = cfg.accountName;
+          }
+          
+          // Texto promocional
+          if (cfg.promoText) {
+            promoTextDiv.textContent = cfg.promoText;
+            editPromoText.value = cfg.promoText;
+          }
+          
+          // Enlace TikTok
+          if (cfg.tiktokLink) {
+            tiktokButton.href = cfg.tiktokLink;
+            editTikTokLink.value = cfg.tiktokLink;
+          }
+          
+          // Avatar
+          if (cfg.avatarSrc) {
+            profileAvatar.src = cfg.avatarSrc;
+          }
+        } catch (e) {
+          console.warn("Error al cargar configuración");
+        }
+      }
+
+      // ----- ACTUALIZACIONES EN TIEMPO REAL -----
+      function updateAccountName(name) {
+        const displayName = name.trim() || 'aprendiendosindormirte10';
+        accountNameSpan.textContent = displayName;
+        usernameFooter.textContent = displayName;
+        saveAllSettings();
+      }
+
+      function updateTikTokLink(link) {
+        const url = link.trim() || 'https://vt.tiktok.com/ZS9dMUk8B/';
+        tiktokButton.href = url;
+        saveAllSettings();
+      }
+
+      function updatePromoText(text) {
+        promoTextDiv.textContent = text || '🎓 Contenido que no te dejará dormir · Tips diarios · Directos épicos · Comunidad top';
+        saveAllSettings();
+      }
+
+      function updateAvatarFromUpload(file) {
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          profileAvatar.src = e.target.result;
+          saveAllSettings();
+        };
+        reader.readAsDataURL(file);
+      }
+
+      function syncEditFields() {
+        editAccountName.value = accountNameSpan.textContent;
+        editTikTokLink.value = tiktokButton.href;
+        editPromoText.value = promoTextDiv.textContent;
+      }
+
+      // ----- LISTENERS -----
+      editAccountName.addEventListener('input', (e) => updateAccountName(e.target.value));
+      editTikTokLink.addEventListener('input', (e) => updateTikTokLink(e.target.value));
+      editPromoText.addEventListener('input', (e) => updatePromoText(e.target.value));
+      avatarUpload.addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (file) updateAvatarFromUpload(file);
+      });
+
+      // Contraseña
+      function unlock() {
+        if (passwordInput.value.trim() === SECRET_PASSWORD) {
+          isUnlocked = true;
+          passwordBlock.style.display = 'none';
+          editPanel.style.display = 'block';
+          passwordError.textContent = '';
+          syncEditFields();
+        } else {
+          passwordError.textContent = '❌ Contraseña incorrecta';
+        }
+      }
+
+      unlockBtn.addEventListener('click', unlock);
+      passwordInput.addEventListener('keypress', (e) => { if(e.key === 'Enter') unlock(); });
+
+      lockSettingsBtn.addEventListener('click', () => {
+        isUnlocked = false;
+        passwordBlock.style.display = 'block';
+        editPanel.style.display = 'none';
+        passwordInput.value = '';
+        passwordError.textContent = '';
+      });
+
+      // Modo oscuro (toggle y guardado)
+      function setDarkMode(enable) {
+        body.classList.toggle('dark', enable);
+        saveAllSettings();
+      }
+
+      darkToggle.addEventListener('click', () => {
+        setDarkMode(!body.classList.contains('dark'));
+      });
+
+      // Sidebar
+      function openSidebar() {
+        sidebar.classList.add('open');
+        overlay.classList.add('show');
+        body.style.overflow = 'hidden';
+      }
+      function closeSidebarFunc() {
+        sidebar.classList.remove('open');
+        overlay.classList.remove('show');
+        body.style.overflow = '';
+      }
+      menuToggle.addEventListener('click', openSidebar);
+      closeSidebar.addEventListener('click', closeSidebarFunc);
+      overlay.addEventListener('click', closeSidebarFunc);
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && sidebar.classList.contains('open')) closeSidebarFunc();
+      });
+
+      // INICIALIZAR
+      loadAllSettings();
+      // Asegurar consistencia del footer
+      usernameFooter.textContent = accountNameSpan.textContent;
+      // Guardado inicial
+      saveAllSettings();
+      // Bloquear por defecto
+      passwordBlock.style.display = 'block';
+      editPanel.style.display = 'none';
+    })();
+  </script>
+</body>
+</html>
